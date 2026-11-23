@@ -104,6 +104,13 @@ main() {
     log_skip "Ghostty"
   fi
 
+  # JetBrains IDE
+  if has_cmd pycharm || has_cmd idea; then
+    make_link "$DOT_DIR/vim/ideavimrc" "$HOME/.ideavimrc"
+  else
+    log_skip "JetBrains IDE"
+  fi
+
   # Neovim
   if has_cmd nvim; then
     make_link "$DOT_DIR/nvim/init.lua" "$HOME/.config/nvim/init.lua"
@@ -116,6 +123,13 @@ main() {
     make_link "$DOT_DIR/rex/init.lua" "$HOME/.config/rex/init.lua"
   else
     log_skip "Rex"
+  fi
+
+  # Vim
+  if has_cmd vim; then
+    make_link "$DOT_DIR/vim/init.vim" "$HOME/.vim/vimrc"
+  else
+    log_skip "Vim"
   fi
 
   # VSCode

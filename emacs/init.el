@@ -9,6 +9,7 @@
 ;; https://github.com/bbatsov/prelude
 ;; https://github.com/purcell/emacs.d
 ;; https://github.com/SystemCrafters/crafted-emacs
+;; https://github.com/syl20bnr/spacemacs
 
 ;;; Core
 (when (eq system-type 'darwin)
