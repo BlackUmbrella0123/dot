@@ -8,10 +8,13 @@ COLOR_SUCCESS="${ESC}[1;32m"
 COLOR_WARN="${ESC}[1;33m"
 COLOR_ERROR="${ESC}[1;31m"
 COLOR_RESET="${ESC}[0m"
-log_info() { printf "%s[INFO]%s %s\n" "$COLOR_INFO" "$COLOR_RESET" "$1"; }
-log_success() { printf "%s[SUCCESS]%s %s\n" "$COLOR_SUCCESS" "$COLOR_RESET" "$1"; }
-log_warn() { printf "%s[WARN]%s %s\n" "$COLOR_WARN" "$COLOR_RESET" "$1"; }
-log_error() { printf "%s[ERROR]%s %s\n" "$COLOR_ERROR" "$COLOR_RESET" "$1" >&2; }
+
+# Name of the app currently being processed; prefixed to every log line as [App]
+APP=""
+log_info() { printf "%s[INFO]%s %s%s\n" "$COLOR_INFO" "$COLOR_RESET" "${APP:+[$APP] }" "$1"; }
+log_success() { printf "%s[SUCCESS]%s %s%s\n" "$COLOR_SUCCESS" "$COLOR_RESET" "${APP:+[$APP] }" "$1"; }
+log_warn() { printf "%s[WARN]%s %s%s\n" "$COLOR_WARN" "$COLOR_RESET" "${APP:+[$APP] }" "$1"; }
+log_error() { printf "%s[ERROR]%s %s%s\n" "$COLOR_ERROR" "$COLOR_RESET" "${APP:+[$APP] }" "$1" >&2; }
 
 detect_os() {
   KERNEL=$(uname -s)
@@ -49,7 +52,7 @@ has_app() {
   [ -d "/Applications/$1.app" ] || [ -d "$HOME/Applications/$1.app" ]
 }
 
-log_skip() { log_info "Skipping $1 (not installed)"; }
+log_skip() { log_info "Skipping (not installed)"; }
 
 make_link() {
   _src="$1"
@@ -86,14 +89,16 @@ main() {
   DOT_DIR=$(cd "$(dirname "$0")" && pwd)
 
   # Emacs
+  APP="Emacs"
   if has_cmd emacs; then
     make_link "$DOT_DIR/emacs/early-init.el" "$HOME/.config/emacs/early-init.el"
     make_link "$DOT_DIR/emacs/init.el" "$HOME/.config/emacs/init.el"
   else
-    log_skip "Emacs"
+    log_skip
   fi
 
   # Ghostty
+  APP="Ghostty"
   if has_cmd ghostty || has_app "Ghostty"; then
     if [ "$OS" = "macOS" ]; then
       make_link "$DOT_DIR/ghostty/config.ghostty" "$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty"
@@ -101,61 +106,69 @@ main() {
       make_link "$DOT_DIR/ghostty/config.ghostty" "$HOME/.config/ghostty/config.ghostty"
     fi
   else
-    log_skip "Ghostty"
+    log_skip
   fi
 
   # Helix
+  APP="Helix"
   if has_cmd helix || has_cmd hx; then
     make_link "$DOT_DIR/helix/config.toml" "$HOME/.config/helix/config.toml"
   else
-    log_skip "Helix"
+    log_skip
   fi
 
   # Herdr
+  APP="Herdr"
   if has_cmd herdr; then
     make_link "$DOT_DIR/herdr/config.toml" "$HOME/.config/herdr/config.toml"
   else
-    log_skip "Herdr"
+    log_skip
   fi
 
   # Herdr-App
+  APP="Herdr-App"
   if has_cmd herdr-app; then
     make_link "$DOT_DIR/herdr-app/settings.json" "$HOME/.config/herdr-app/settings.json"
     make_link "$DOT_DIR/herdr-app/keys.json" "$HOME/.config/herdr-app/keys.json"
     make_link "$DOT_DIR/herdr-app/themes/my-catppuccin-mocha.json" "$HOME/.config/herdr-app/themes/my-catppuccin-mocha.json"
   else
-    log_skip "Herdr-App"
+    log_skip
   fi
 
   # JetBrains IDE
+  APP="JetBrains IDE"
   if has_cmd pycharm || has_cmd idea || has_cmd datagrip; then
     make_link "$DOT_DIR/vim/ideavimrc" "$HOME/.ideavimrc"
   else
-    log_skip "JetBrains IDE"
+    log_skip
   fi
 
   # Neovim
+  APP="Neovim"
   if has_cmd nvim; then
     make_link "$DOT_DIR/nvim/init.lua" "$HOME/.config/nvim/init.lua"
   else
-    log_skip "Neovim"
+    log_skip
   fi
 
   # Rex
+  APP="Rex"
   if has_cmd rex; then
     make_link "$DOT_DIR/rex/init.lua" "$HOME/.config/rex/init.lua"
   else
-    log_skip "Rex"
+    log_skip
   fi
 
   # Vim
+  APP="Vim"
   if has_cmd vim; then
     make_link "$DOT_DIR/vim/init.vim" "$HOME/.vim/vimrc"
   else
-    log_skip "Vim"
+    log_skip
   fi
 
   # VSCode
+  APP="VSCode"
   if has_cmd code || has_app "Visual Studio Code"; then
     if [ "$OS" = "macOS" ]; then
       make_link "$DOT_DIR/vscode/keybindings.json" "$HOME/Library/Application Support/Code/User/keybindings.json"
@@ -165,24 +178,27 @@ main() {
       make_link "$DOT_DIR/vscode/settings.json" "$HOME/.config/Code/User/settings.json"
     fi
   else
-    log_skip "VSCode"
+    log_skip
   fi
 
   # WezTerm
+  APP="WezTerm"
   if has_cmd wezterm || has_app "WezTerm"; then
     make_link "$DOT_DIR/wezterm/wezterm.lua" "$HOME/.config/wezterm/wezterm.lua"
   else
-    log_skip "WezTerm"
+    log_skip
   fi
 
   # Zed
+  APP="Zed"
   if has_cmd zed; then
     make_link "$DOT_DIR/zed/keymap.json" "$HOME/.config/zed/keymap.json"
     make_link "$DOT_DIR/zed/settings.json" "$HOME/.config/zed/settings.json"
   else
-    log_skip "Zed"
+    log_skip
   fi
 
+  APP=""
 }
 
 main "$@"

@@ -24,6 +24,8 @@ $script:LogColors = @{
   ERROR   = "Red"
 }
 $script:Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+# Name of the app currently being processed; prefixed to every log line as [App]
+$script:CurrentApp = $null
 
 function Show-LogLine {
   param([string]$Level, [string]$Message)
@@ -34,6 +36,7 @@ function Show-LogLine {
 
 function Write-Log {
   param([string]$Level, [string]$Message)
+  if ($script:CurrentApp) { $Message = "[$($script:CurrentApp)] $Message" }
   if (-not $LogFile) {
     Show-LogLine $Level $Message
     return
@@ -99,8 +102,7 @@ function Show-NewLogLines {
 }
 
 function Write-Skip {
-  param([string]$Name)
-  Write-Info "Skipping $Name (not installed)"
+  Write-Info "Skipping (not installed)"
 }
 
 # ---------------------------------------------------------------------------
@@ -424,8 +426,9 @@ function Invoke-DotfilesSetup {
 
   $failed = 0
   foreach ($app in $apps) {
+    $script:CurrentApp = $app.Name
     if (-not (& $app.Installed)) {
-      Write-Skip $app.Name
+      Write-Skip
       continue
     }
     foreach ($link in $app.Links.GetEnumerator()) {
@@ -439,6 +442,7 @@ function Invoke-DotfilesSetup {
       }
     }
   }
+  $script:CurrentApp = $null
   return $failed
 }
 
@@ -459,6 +463,7 @@ try {
   }
 }
 catch {
+  $script:CurrentApp = $null
   Write-ErrorMessage $_.Exception.Message
   $exitCode = 1
 }
