@@ -286,7 +286,7 @@ function New-SymbolicLinkSafe {
         $normalizedSource = [System.IO.Path]::GetFullPath($Source)
 
         if ($normalizedCurrentTarget -eq $normalizedSource) {
-          Write-Info "Already linked: $Target"
+          Write-Info "Linked: $Target"
           return
         }
       }
