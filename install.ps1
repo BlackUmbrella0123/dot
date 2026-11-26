@@ -356,6 +356,29 @@ function Invoke-DotfilesSetup {
 
   $apps = @(
     @{
+      Name      = "Helix"
+      Installed = { Test-Command hx }
+      Links     = [ordered]@{
+        "$dotfilesRoot\helix\config.toml" = "$env:APPDATA\helix\config.toml"
+      }
+    },
+    @{
+      Name      = "Herdr"
+      Installed = { Test-Command herdr }
+      Links     = [ordered]@{
+        "$dotfilesRoot\herdr\config.toml" = "$env:APPDATA\herdr\config.toml"
+      }
+    },
+    @{
+      Name      = "Herdr-App"
+      Installed = { Test-Command herdr-app }
+      Links     = [ordered]@{
+        "$dotfilesRoot\herdr-app\settings.json" = "$env:USERPROFILE\.config\herdr-app\settings.json"
+        "$dotfilesRoot\herdr-app\keys.json" = "$env:USERPROFILE\.config\herdr-app\keys.json"
+        "$dotfilesRoot\herdr-app\themes\my-catppuccin-mocha.json" = "$env:USERPROFILE\.config\herdr-app\themes\my-catppuccin-mocha.json"
+      }
+    },
+    @{
       Name      = "Neovim"
       Installed = { Test-Command nvim }
       Links     = [ordered]@{

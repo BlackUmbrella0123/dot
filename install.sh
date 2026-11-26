@@ -57,7 +57,7 @@ make_link() {
 
   # Already pointing at the right place: nothing to do
   if [ -L "$_dst" ] && [ "$(readlink "$_dst")" = "$_src" ]; then
-    log_info "Already linked: $_dst"
+    log_info "Linked: $_dst"
     return 0
   fi
 
@@ -104,8 +104,31 @@ main() {
     log_skip "Ghostty"
   fi
 
+  # Helix
+  if has_cmd helix || has_cmd hx; then
+    make_link "$DOT_DIR/helix/config.toml" "$HOME/.config/helix/config.toml"
+  else
+    log_skip "Helix"
+  fi
+
+  # Herdr
+  if has_cmd herdr; then
+    make_link "$DOT_DIR/herdr/config.toml" "$HOME/.config/herdr/config.toml"
+  else
+    log_skip "Herdr"
+  fi
+
+  # Herdr-App
+  if has_cmd herdr-app; then
+    make_link "$DOT_DIR/herdr-app/settings.json" "$HOME/.config/herdr-app/settings.json"
+    make_link "$DOT_DIR/herdr-app/keys.json" "$HOME/.config/herdr-app/keys.json"
+    make_link "$DOT_DIR/herdr-app/themes/my-catppuccin-mocha.json" "$HOME/.config/herdr-app/themes/my-catppuccin-mocha.json"
+  else
+    log_skip "Herdr-App"
+  fi
+
   # JetBrains IDE
-  if has_cmd pycharm || has_cmd idea; then
+  if has_cmd pycharm || has_cmd idea || has_cmd datagrip; then
     make_link "$DOT_DIR/vim/ideavimrc" "$HOME/.ideavimrc"
   else
     log_skip "JetBrains IDE"
