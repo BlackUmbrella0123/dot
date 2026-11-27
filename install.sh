@@ -159,6 +159,14 @@ main() {
     log_skip
   fi
 
+  # Tmux
+  APP="Tmux"
+  if has_cmd tmux; then
+    make_link "$DOT_DIR/tmux/tmux.conf" "$HOME/.config/tmux/tmux.conf"
+  else
+    log_skip
+  fi
+
   # Vim
   APP="Vim"
   if has_cmd vim; then
