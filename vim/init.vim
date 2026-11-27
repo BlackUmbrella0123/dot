@@ -5,7 +5,6 @@
 """ Options """
 set nocompatible
 set background=dark
-colorscheme desert
 set termguicolors
 syntax on
 filetype plugin indent on
