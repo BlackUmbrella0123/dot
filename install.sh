@@ -88,15 +88,6 @@ main() {
   OS=$(detect_os)
   DOT_DIR=$(cd "$(dirname "$0")" && pwd)
 
-  # Emacs
-  APP="Emacs"
-  if has_cmd emacs; then
-    make_link "$DOT_DIR/emacs/early-init.el" "$HOME/.config/emacs/early-init.el"
-    make_link "$DOT_DIR/emacs/init.el" "$HOME/.config/emacs/init.el"
-  else
-    log_skip
-  fi
-
   # Ghostty
   APP="Ghostty"
   if has_cmd ghostty || has_app "Ghostty"; then
@@ -105,22 +96,6 @@ main() {
     else
       make_link "$DOT_DIR/ghostty/config.ghostty" "$HOME/.config/ghostty/config.ghostty"
     fi
-  else
-    log_skip
-  fi
-
-  # Helix
-  APP="Helix"
-  if has_cmd helix || has_cmd hx; then
-    make_link "$DOT_DIR/helix/config.toml" "$HOME/.config/helix/config.toml"
-  else
-    log_skip
-  fi
-
-  # Herdr
-  APP="Herdr"
-  if has_cmd herdr; then
-    make_link "$DOT_DIR/herdr/config.toml" "$HOME/.config/herdr/config.toml"
   else
     log_skip
   fi
@@ -138,7 +113,7 @@ main() {
   # JetBrains IDE
   APP="JetBrains IDE"
   if has_cmd pycharm || has_cmd idea || has_cmd datagrip; then
-    make_link "$DOT_DIR/vim/ideavimrc" "$HOME/.ideavimrc"
+    make_link "$DOT_DIR/idea/ideavimrc" "$HOME/.ideavimrc"
   else
     log_skip
   fi
@@ -159,22 +134,6 @@ main() {
     log_skip
   fi
 
-  # Tmux
-  APP="Tmux"
-  if has_cmd tmux; then
-    make_link "$DOT_DIR/tmux/tmux.conf" "$HOME/.config/tmux/tmux.conf"
-  else
-    log_skip
-  fi
-
-  # Vim
-  APP="Vim"
-  if has_cmd vim; then
-    make_link "$DOT_DIR/vim/init.vim" "$HOME/.vim/vimrc"
-  else
-    log_skip
-  fi
-
   # VSCode
   APP="VSCode"
   if has_cmd code || has_app "Visual Studio Code"; then
@@ -185,23 +144,6 @@ main() {
       make_link "$DOT_DIR/vscode/keybindings.json" "$HOME/.config/Code/User/keybindings.json"
       make_link "$DOT_DIR/vscode/settings.json" "$HOME/.config/Code/User/settings.json"
     fi
-  else
-    log_skip
-  fi
-
-  # WezTerm
-  APP="WezTerm"
-  if has_cmd wezterm || has_app "WezTerm"; then
-    make_link "$DOT_DIR/wezterm/wezterm.lua" "$HOME/.config/wezterm/wezterm.lua"
-  else
-    log_skip
-  fi
-
-  # Zed
-  APP="Zed"
-  if has_cmd zed; then
-    make_link "$DOT_DIR/zed/keymap.json" "$HOME/.config/zed/keymap.json"
-    make_link "$DOT_DIR/zed/settings.json" "$HOME/.config/zed/settings.json"
   else
     log_skip
   fi

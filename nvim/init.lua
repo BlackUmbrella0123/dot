@@ -166,6 +166,10 @@ vim.api.nvim_create_autocmd("BufReadPre", {
 })
 
 --- Packages ---
+local is_win = vim.fn.has("win32") == 1
+local is_mac = vim.fn.has("mac") == 1
+local is_linux = vim.fn.has("linux") == 1
+local is_wsl = vim.fn.has("wsl") == 1
 local profile = vim.env.NVIM_PROFILE or "self"
 vim.g.profile = profile
 local data_dir = vim.fn.stdpath("data") .. "/" .. vim.g.profile

@@ -358,20 +358,6 @@ function Invoke-DotfilesSetup {
 
   $apps = @(
     @{
-      Name      = "Helix"
-      Installed = { Test-Command hx }
-      Links     = [ordered]@{
-        "$dotfilesRoot\helix\config.toml" = "$env:APPDATA\helix\config.toml"
-      }
-    },
-    @{
-      Name      = "Herdr"
-      Installed = { Test-Command herdr }
-      Links     = [ordered]@{
-        "$dotfilesRoot\herdr\config.toml" = "$env:APPDATA\herdr\config.toml"
-      }
-    },
-    @{
       Name      = "Herdr-App"
       Installed = { Test-Command herdr-app }
       Links     = [ordered]@{
@@ -401,25 +387,10 @@ function Invoke-DotfilesSetup {
       }
     },
     @{
-      Name      = "WezTerm"
-      Installed = { Test-Command wezterm }
-      Links     = [ordered]@{
-        "$dotfilesRoot\wezterm\wezterm.lua" = "$env:USERPROFILE\.config\wezterm\wezterm.lua"
-      }
-    },
-    @{
       Name      = "Windows Terminal"
       Installed = { Test-Command wt }
       Links     = [ordered]@{
         "$dotfilesRoot\wt\settings.json" = "$env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json"
-      }
-    },
-    @{
-      Name      = "Zed"
-      Installed = { Test-Command zed }
-      Links     = [ordered]@{
-        "$dotfilesRoot\zed\keymap.json" = "$env:APPDATA\Zed\keymap.json"
-        "$dotfilesRoot\zed\settings.json" = "$env:APPDATA\Zed\settings.json"
       }
     }
   )
