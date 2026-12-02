@@ -457,6 +457,7 @@ if vim.g.profile == "self" then
 			config = function()
 				require("lualine").setup({
 					options = {
+						globalstatus = true,
 						component_separators = { left = "", right = "" },
 						section_separators = { left = "", right = "" },
 					},
@@ -480,8 +481,16 @@ if vim.g.profile == "self" then
 							"diagnostics",
 						},
 					},
+					disabled_filetypes = {
+						statusline = { "NvimTree" },
+					},
 				})
 			end,
+		},
+		{
+			"j-hui/fidget.nvim",
+			event = "LspAttach",
+			opts = {},
 		},
 		{
 			"lukas-reineke/indent-blankline.nvim",
@@ -514,6 +523,28 @@ if vim.g.profile == "self" then
 			lazy = true,
 			event = "VeryLazy",
 			opts = {},
+		},
+		{
+			"rcarriga/nvim-notify",
+			lazy = true,
+			event = "VeryLazy",
+			config = function()
+				local notify = require("notify")
+				notify.setup({
+					stages = "fade",
+					render = "default",
+					fps = 20,
+					timeout = 2000,
+					minimum_width = 50,
+					background_colour = "NotifyBackground",
+					on_open = function(win)
+						vim.api.nvim_set_option_value("winblend", 0, { scope = "local", win = win })
+						vim.api.nvim_win_set_config(win, { zindex = 90 })
+					end,
+					level = "INFO",
+				})
+				vim.notify = notify
+			end,
 		},
 		{
 			"lewis6991/gitsigns.nvim",
@@ -559,6 +590,219 @@ if vim.g.profile == "self" then
 				{ "<leader>fc", "<Cmd>FzfLua colorschemes<CR>", desc = "Find Themes" },
 				{ "<leader>fr", "<Cmd>FzfLua oldfiles<CR>", desc = "Find Recent Files" },
 				{ "<leader>fw", "<Cmd>FzfLua live_grep<CR>", desc = "Find Words" },
+			},
+		},
+		{
+			"nvim-tree/nvim-tree.lua",
+			dependencies = {
+				"nvim-tree/nvim-web-devicons",
+			},
+			opts = {
+				auto_reload_on_write = true,
+				disable_netrw = false,
+				hijack_cursor = true,
+				hijack_netrw = false,
+				hijack_unnamed_buffer_when_opening = true,
+				respect_buf_cwd = true,
+				prefer_startup_root = false,
+				sync_root_with_cwd = true,
+				renderer = {
+					full_name = false,
+					group_empty = true,
+					add_trailing = false,
+					symlink_destination = true,
+					highlight_git = "all",
+					root_folder_label = ":.:s?.*?/..?",
+					special_files = { "Cargo.toml", "Makefile", "README.md", "readme.md", "CMakeLists.txt" },
+					indent_markers = {
+						enable = true,
+						inline_arrows = true,
+					},
+					icons = {
+						show = {
+							file = true,
+							folder = true,
+							folder_arrow = true,
+							git = true,
+						},
+						padding = " ",
+						symlink_arrow = " 󰁔 ",
+						git_placement = "after",
+					},
+				},
+				actions = {
+					use_system_clipboard = true,
+					change_dir = {
+						enable = true,
+						global = false,
+					},
+					open_file = {
+						quit_on_open = false,
+						resize_window = true,
+						window_picker = {
+							enable = true,
+							chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890",
+							exclude = {
+								buftype = {
+									"help",
+									"nofile",
+									"prompt",
+									"quickfix",
+									"terminal",
+								},
+								filetype = {
+									"dap-repl",
+									"diff",
+									"fugitive",
+									"fugitiveblame",
+									"git",
+									"notify",
+									"Outline",
+									"qf",
+									"TelescopePrompt",
+									"toggleterm",
+									"undotree",
+								},
+							},
+						},
+					},
+					remove_file = {
+						close_window = true,
+					},
+				},
+				diagnostics = {
+					enable = false,
+					show_on_dirs = false,
+					debounce_delay = 50,
+				},
+				filters = {
+					enable = true,
+					dotfiles = false,
+					no_buffer = false,
+					git_clean = false,
+					git_ignored = true,
+					no_bookmark = false,
+					custom = { ".DS_Store" },
+				},
+				update_focused_file = {
+					enable = true,
+					update_root = { enable = true },
+				},
+				trash = {
+					cmd = "gio trash",
+				},
+				log = {
+					enable = false,
+				},
+			},
+			keys = {
+				{
+					"<leader>tn",
+					"<cmd>NvimTreeToggle<cr>",
+					desc = "Toggle NvimTree",
+				},
+			},
+		},
+		{
+			"folke/trouble.nvim",
+			opts = {},
+			cmd = "Trouble",
+			keys = {
+				{
+					"<leader>xx",
+					"<cmd>Trouble diagnostics toggle<cr>",
+					desc = "Diagnostics (Trouble)",
+				},
+				{
+					"<leader>xX",
+					"<cmd>Trouble diagnostics toggle filter.buf=0<cr>",
+					desc = "Buffer Diagnostics (Trouble)",
+				},
+				{
+					"<leader>cs",
+					"<cmd>Trouble symbols toggle focus=false<cr>",
+					desc = "Symbols (Trouble)",
+				},
+				{
+					"<leader>cl",
+					"<cmd>Trouble lsp toggle focus=false win.position=right<cr>",
+					desc = "LSP Definitions / references / ... (Trouble)",
+				},
+				{
+					"<leader>xL",
+					"<cmd>Trouble loclist toggle<cr>",
+					desc = "Location List (Trouble)",
+				},
+				{
+					"<leader>xQ",
+					"<cmd>Trouble qflist toggle<cr>",
+					desc = "Quickfix List (Trouble)",
+				},
+			},
+		},
+		{
+			"folke/todo-comments.nvim",
+			dependencies = { "nvim-lua/plenary.nvim" },
+			opts = {
+				signs = false, -- show icons in the signs column
+				gui_style = {
+					fg = "NONE",
+					bg = "BOLD",
+				},
+				merge_keywords = true,
+				highlight = {
+					multiline = false,
+					keyword = "wide",
+					after = "",
+					comments_only = true,
+					max_line_len = 500,
+					exclude = {
+						"alpha",
+						"checkhealth",
+						"dap-repl",
+						"diff",
+						"help",
+						"log",
+						"notify",
+						"NvimTree",
+						"Outline",
+						"qf",
+						"TelescopePrompt",
+						"toggleterm",
+						"undotree",
+					},
+				},
+				colors = {
+					error = { "DiagnosticError", "ErrorMsg", "#DC2626" },
+					warning = { "DiagnosticWarn", "WarningMsg", "#FBBF24" },
+					info = { "DiagnosticInfo", "#2563EB" },
+					hint = { "DiagnosticHint", "#F5C2E7" },
+					default = { "Conditional", "#7C3AED" },
+				},
+			},
+			keys = {
+				{
+					"<leader>ft",
+					"<cmd>TodoFzfLua<cr>",
+					desc = "Find Todo",
+				},
+			},
+		},
+		{
+			"folke/paint.nvim",
+			opts = {
+				highlights = {
+					{
+						filter = { filetype = "lua" },
+						pattern = "%s*%-%-%-%s*(@%w+)",
+						hl = "Constant",
+					},
+					{
+						filter = { filetype = "python" },
+						pattern = "%s*([_%w]+:)",
+						hl = "Constant",
+					},
+				},
 			},
 		},
 		{
@@ -659,6 +903,11 @@ local catppuccin_setup = {
 						CmpDocBorder = { fg = colors.lavender, bg = colors.crust },
 						CmpItemAbbr = { fg = colors.text },
 						CmpItemAbbrMatch = { fg = colors.blue, bold = true },
+						IblIndent = { fg = colors.surface0 },
+						IblScope = { fg = colors.surface2, style = { "bold" } },
+						["@keyword.return"] = { fg = colors.pink },
+						["@error.c"] = { fg = colors.none },
+						["@error.cpp"] = { fg = colors.none },
 					}
 				end,
 			},
@@ -815,54 +1064,6 @@ local nightfox_setup = {
 		vim.cmd.colorscheme("nightfox")
 	end,
 }
-local nordic_setup = {
-	"AlexvZyl/nordic.nvim",
-	lazy = false,
-	priority = 1000,
-	config = function()
-		require("nordic").setup({
-			on_palette = function(palette) end,
-			after_palette = function(palette)
-				palette.bg = palette.black0
-			end,
-			on_highlight = function(highlights, palette) end,
-			bold_keywords = false,
-			italic_comments = true,
-			transparent = {
-				bg = false,
-				float = false,
-			},
-			bright_border = false,
-			reduced_blue = true,
-			swap_backgrounds = false,
-			cursorline = {
-				bold = false,
-				bold_number = true,
-				theme = "dark",
-				blend = 0.85,
-			},
-			visual = {
-				bold = false,
-				bold_number = true,
-				theme = "dark",
-				blend = 0.85,
-			},
-			noice = {
-				style = "classic",
-			},
-			telescope = {
-				style = "flat",
-			},
-			leap = {
-				dim_backdrop = false,
-			},
-			ts_context = {
-				dark_background = true,
-			},
-		})
-		vim.cmd.colorscheme("nordic")
-	end,
-}
 local lsp_setup = {
 	"neovim/nvim-lspconfig",
 	dependencies = vim.g.profile == "mini" and { "nvim-mini/mini.nvim" } or { "hrsh7th/cmp-nvim-lsp" },
@@ -949,6 +1150,23 @@ local lsp_setup = {
 			"lua_ls",
 		})
 	end,
+}
+local lsp_signature_setup = {
+	"ray-x/lsp_signature.nvim",
+	lazy = true,
+	event = "VeryLazy",
+	opts = {
+		bind = true,
+		check_completion_visible = false,
+		floating_window = true,
+		floating_window_above_cur_line = true,
+		hi_parameter = "Search",
+		hint_enable = true,
+		transparency = nil,
+		wrap = true,
+		zindex = 45,
+		handler_opts = { border = "single" },
+	},
 }
 local cmp_setup = {
 	"hrsh7th/nvim-cmp",
@@ -1068,6 +1286,9 @@ local treesitter_setup = {
 	lazy = false,
 	branch = "main",
 	build = ":TSUpdate",
+	dependencies = {
+		"nvim-treesitter/nvim-treesitter-context",
+	},
 	config = function()
 		require("nvim-treesitter").setup({
 			install_dir = data_dir .. "/site",
@@ -1096,6 +1317,19 @@ local treesitter_setup = {
 				vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 			end,
 			desc = "Enable treesitter highlight and indent",
+		})
+		require("treesitter-context").setup({
+			enable = true,
+			multiwindow = false,
+			max_lines = 0,
+			min_window_height = 0,
+			line_numbers = true,
+			multiline_threshold = 20,
+			trim_scope = "outer",
+			mode = "cursor",
+			separator = nil,
+			zindex = 20,
+			on_attach = nil,
 		})
 	end,
 }
@@ -1231,6 +1465,7 @@ local extra_plugins = {
 		catppuccin_setup,
 		cmp_setup,
 		lsp_setup,
+		lsp_signature_setup,
 		mason_lspconfig_setup,
 		rainbow_delimiters_setup,
 		treesitter_setup,
