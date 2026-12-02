@@ -88,24 +88,11 @@ main() {
   OS=$(detect_os)
   DOT_DIR=$(cd "$(dirname "$0")" && pwd)
 
-  # Ghostty
-  APP="Ghostty"
-  if has_cmd ghostty || has_app "Ghostty"; then
-    if [ "$OS" = "macOS" ]; then
-      make_link "$DOT_DIR/ghostty/config.ghostty" "$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty"
-    else
-      make_link "$DOT_DIR/ghostty/config.ghostty" "$HOME/.config/ghostty/config.ghostty"
-    fi
-  else
-    log_skip
-  fi
-
   # Herdr-App
   APP="Herdr-App"
   if has_cmd herdr-app; then
     make_link "$DOT_DIR/herdr-app/settings.json" "$HOME/.config/herdr-app/settings.json"
     make_link "$DOT_DIR/herdr-app/keys.json" "$HOME/.config/herdr-app/keys.json"
-    make_link "$DOT_DIR/herdr-app/themes/my-catppuccin-mocha.json" "$HOME/.config/herdr-app/themes/my-catppuccin-mocha.json"
   else
     log_skip
   fi
