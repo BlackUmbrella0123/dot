@@ -110,26 +110,10 @@ main() {
     log_skip
   fi
 
-  # JetBrains IDE
-  APP="JetBrains IDE"
-  if has_cmd pycharm || has_cmd idea || has_cmd datagrip; then
-    make_link "$DOT_DIR/idea/ideavimrc" "$HOME/.ideavimrc"
-  else
-    log_skip
-  fi
-
   # Neovim
   APP="Neovim"
   if has_cmd nvim; then
     make_link "$DOT_DIR/nvim/init.lua" "$HOME/.config/nvim/init.lua"
-  else
-    log_skip
-  fi
-
-  # Rex
-  APP="Rex"
-  if has_cmd rex; then
-    make_link "$DOT_DIR/rex/init.lua" "$HOME/.config/rex/init.lua"
   else
     log_skip
   fi
