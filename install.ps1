@@ -385,13 +385,6 @@ function Invoke-DotfilesSetup {
         "$dotfilesRoot\vscode\keybindings.json" = "$env:APPDATA\Code\User\keybindings.json"
         "$dotfilesRoot\vscode\settings.json"    = "$env:APPDATA\Code\User\settings.json"
       }
-    },
-    @{
-      Name      = "Windows Terminal"
-      Installed = { Test-Command wt }
-      Links     = [ordered]@{
-        "$dotfilesRoot\wt\settings.json" = "$env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json"
-      }
     }
   )
 
