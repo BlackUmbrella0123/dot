@@ -1018,52 +1018,6 @@ local catppuccin_setup = {
 		vim.cmd.colorscheme("catppuccin")
 	end,
 }
-local nightfox_setup = {
-	"EdenEast/nightfox.nvim",
-	config = function()
-		require("nightfox").setup({
-			options = {
-				compile_path = vim.fn.stdpath("cache") .. "/nightfox",
-				compile_file_suffix = "_compiled",
-				transparent = false,
-				terminal_colors = true,
-				dim_inactive = false,
-				module_default = true,
-				colorblind = {
-					enable = false,
-					simulate_only = false,
-					severity = {
-						protan = 0,
-						deutan = 0,
-						tritan = 0,
-					},
-				},
-				styles = {
-					comments = "italic",
-					conditionals = "bold",
-					constants = "NONE",
-					functions = "italic,bold",
-					keywords = "bold",
-					numbers = "NONE",
-					operators = "NONE",
-					strings = "NONE",
-					types = "NONE",
-					variables = "NONE",
-				},
-				inverse = {
-					match_paren = false,
-					visual = false,
-					search = false,
-				},
-				modules = {},
-			},
-			palettes = {},
-			specs = {},
-			groups = {},
-		})
-		vim.cmd.colorscheme("nightfox")
-	end,
-}
 local lsp_setup = {
 	"neovim/nvim-lspconfig",
 	dependencies = vim.g.profile == "mini" and { "nvim-mini/mini.nvim" } or { "hrsh7th/cmp-nvim-lsp" },
