@@ -363,7 +363,6 @@ function Invoke-DotfilesSetup {
       Links     = [ordered]@{
         "$dotfilesRoot\herdr-app\settings.json" = "$env:USERPROFILE\.config\herdr-app\settings.json"
         "$dotfilesRoot\herdr-app\keys.json" = "$env:USERPROFILE\.config\herdr-app\keys.json"
-        "$dotfilesRoot\herdr-app\themes\my-catppuccin-mocha.json" = "$env:USERPROFILE\.config\herdr-app\themes\my-catppuccin-mocha.json"
       }
     },
     @{
